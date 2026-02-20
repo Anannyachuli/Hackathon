@@ -1,0 +1,16 @@
+# Render Blueprint: Neoclaw FastAPI (ATH skill API)
+# Deploy this service for POST /analyze_message and GET /health.
+# Your existing Flask UI can stay as a separate Web Service (e.g. hackthon-czq3).
+
+services:
+  - type: web
+    runtime: python
+    name: neoclaw-api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: USE_STUB_DETECTOR
+        value: "true"
+      - key: MODEL_VERSION
+        value: "0.1.0"

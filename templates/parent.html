@@ -1,0 +1,30 @@
+
+Paste:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Parent Dashboard</title>
+</head>
+
+<body>
+
+<h2>👨‍👩‍👦 Parent Alert Dashboard</h2>
+
+{% if alerts %}
+<ul>
+{% for alert in alerts %}
+<li>
+{{alert.time}} | {{alert.sender}} | {{alert.risk}} | {{alert.category}}
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No alerts yet</p>
+{% endif %}
+
+<a href="/">Back</a>
+
+</body>
+</html>
